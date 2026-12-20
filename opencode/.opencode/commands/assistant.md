@@ -1,1 +1,1 @@
-@~/Documents/code/planner/assistant/prompts/assistant.md
+@~/code/planner/assistant/prompts/assistant.md

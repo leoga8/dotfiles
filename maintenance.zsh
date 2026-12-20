@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # maintenance.zsh — run periodically to keep your system up to date
-# Usage: zsh ~/.dotfiles/maintenance.zsh
+# Usage: zsh ~/dotfiles/maintenance.zsh
 
 run_cmd() {
 	echo "\n[TX] :: $1"

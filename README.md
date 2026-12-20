@@ -14,9 +14,9 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## Automation: planners, pipelines, workflows
 
-The automation logic lives **outside this repo** at `~/Documents/code/`, its own git repo, [agent-workspace](https://github.com/leoga8/agent-workspace) (private). This repo tracks only the one-line slash-command shims that point into it, and the OpenCode config.
+The automation logic lives **outside this repo** at `~/code/`, its own git repo, [agent-workspace](https://github.com/leoga8/agent-workspace) (private). This repo tracks only the one-line slash-command shims that point into it, and the OpenCode config.
 
-For the layers, planners, model tiers, tickets and the shared team repo, see "how it fits together" in `~/Documents/code/README.md`. Session rules for every agent are in `~/Documents/code/RULES.md`.
+For the layers, planners, model tiers, tickets and the shared team repo, see "how it fits together" in `~/code/README.md`. Session rules for every agent are in `~/code/RULES.md`.
 
 
 ---
@@ -29,16 +29,16 @@ For the layers, planners, model tiers, tickets and the shared team repo, see "ho
 
 | location | what it contains | managed by |
 |----------|-----------------|------------|
-| `~/.dotfiles/` | starship, nvim, zsh, `/assistant` + `/work` + `/solutions` shims, opencode config | git (this repo, pull-only on work) |
-| `~/Documents/code/` | framework: planner core, orchestration, automation, generic workflows and pipelines | git ([agent-workspace](https://github.com/leoga8/agent-workspace)) |
-| `~/Documents/code/` job folders | `planner/work/`, `workflows/solutions/`, `pipelines/{csp,onboard,rate-card}/`, configs | local to the machine (ignored by git) |
-| `~/Documents/code/obsidian/leo-work-os/` | work Obsidian vault (tickets live in `raw/tickets/`) | local to the machine |
+| `~/dotfiles/` | starship, nvim, zsh, `/assistant` + `/work` + `/solutions` shims, opencode config | git (this repo, pull-only on work) |
+| `~/code/` | framework: planner core, orchestration, automation, generic workflows and pipelines | git ([agent-workspace](https://github.com/leoga8/agent-workspace)) |
+| `~/code/` job folders | `planner/work/`, `workflows/solutions/`, `pipelines/{csp,onboard,rate-card}/`, configs | local to the machine (ignored by git) |
+| `~/code/obsidian/leo-work-os/` | work Obsidian vault (tickets live in `raw/tickets/`) | local to the machine |
 
 ### step 1 — clone dotfiles and stow
 
 ```bash
-git clone git@github.com:leoga8/dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
+git clone git@github.com:leoga8/dotfiles.git ~/dotfiles
+cd ~/dotfiles
 stow --no-folding --target=$HOME starship
 stow --no-folding --target=$HOME nvim
 stow --no-folding --target=$HOME zsh
@@ -48,19 +48,19 @@ stow --no-folding --target=$HOME opencode
 
 This gives you `/assistant`, `/work` and `/solutions` in `~/.claude/commands/` and `~/.opencode/commands/`. No second stow pass is needed — work-only shims are gone.
 
-The `opencode` package also links `~/Documents/code/opencode.json`, which sets the work orchestrator's OpenCode model (`claude-agent/sonnet#low`) for sessions started in `~/Documents/code`. OpenCode's TUI has no model flag, so `work-morning.sh --opencode` relies on it. It needs the Claude Agent login in OpenCode.
+The `opencode` package also links `~/code/opencode.json`, which sets the work orchestrator's OpenCode model (`claude-agent/sonnet#low`) for sessions started in `~/code`. OpenCode's TUI has no model flag, so `work-morning.sh --opencode` relies on it. It needs the Claude Agent login in OpenCode.
 
-### step 2 — ~/Documents/code/
+### step 2 — ~/code/
 
-Clone (or, if the folder already has job content, adopt in place) [agent-workspace](https://github.com/leoga8/agent-workspace), then run `~/Documents/code/setup.zsh --check`. Its README has both procedures. The job content (`planner/work/`, `workflows/solutions/`, `pipelines/{csp,onboard,rate-card}/`, the vault) isn't in git. Transfer it from the old work laptop, or rebuild it at a new job.
+Clone (or, if the folder already has job content, adopt in place) [agent-workspace](https://github.com/leoga8/agent-workspace), then run `~/code/setup.zsh --check`. Its README has both procedures. The job content (`planner/work/`, `workflows/solutions/`, `pipelines/{csp,onboard,rate-card}/`, the vault) isn't in git. Transfer it from the old work laptop, or rebuild it at a new job.
 
 ### step 3 — planner config
 
-Edit `~/Documents/code/planner/work/config.md`:
+Edit `~/code/planner/work/config.md`:
 
 ```
-- **root:** ~/Documents/code
-- **vault_path:** ~/Documents/code/obsidian/leo-work-os
+- **root:** ~/code
+- **vault_path:** ~/code/obsidian/leo-work-os
 - **tickets_path:** <vault_path>/raw/tickets
 - **domains:** solutions, csp, onboard, rate-card, code, database, meta, obsidian
 - **sources:** manual, linear, helpscout
@@ -81,7 +81,7 @@ Edit `~/Documents/code/planner/work/config.md`:
 | Sigma | remote (`https://aws-api.sigmacomputing.com/mcp/v2`) | `opencode mcp auth sigma` — browser OAuth |
 | HelpScout | local (`npx help-scout-mcp-server`) | env vars below |
 
-Add the HelpScout app credentials to `~/.secrets` (sourced by `~/.zshrc`) on the **work laptop only**. Start from `cp ~/.dotfiles/examples/secrets.example ~/.secrets`:
+Add the HelpScout app credentials to `~/.secrets` (sourced by `~/.zshrc`) on the **work laptop only**. Start from `cp ~/dotfiles/examples/secrets.example ~/.secrets`:
 
 ```bash
 # HelpScout MCP for OpenCode
@@ -117,7 +117,7 @@ sudo apt install stow
 ### 2. Clone the repo
 
 ```bash
-git clone git@github.com:leoga8/dotfiles.git ~/.dotfiles
+git clone git@github.com:leoga8/dotfiles.git ~/dotfiles
 ```
 
 ### 3. Remove any existing configs that would conflict
@@ -134,7 +134,7 @@ rm ~/.zshrc                       # if it's a regular file
 ### 4. Stow the configs
 
 ```bash
-cd ~/.dotfiles
+cd ~/dotfiles
 stow --no-folding --target=$HOME starship
 stow --no-folding --target=$HOME nvim
 stow --no-folding --target=$HOME zsh
@@ -142,7 +142,7 @@ stow --no-folding --target=$HOME claude
 stow --no-folding --target=$HOME opencode
 ```
 
-This creates symlinks from `$HOME` back into `~/.dotfiles/`.
+This creates symlinks from `$HOME` back into `~/dotfiles/`.
 
 ---
 
@@ -153,10 +153,10 @@ Use `mv` to move the original file into the repo, preserving the path structure 
 Example for a new config at `~/.config/foo/config`:
 
 ```bash
-mkdir -p ~/.dotfiles/foo/.config/foo
-mv ~/.config/foo/config ~/.dotfiles/foo/.config/foo/config
+mkdir -p ~/dotfiles/foo/.config/foo
+mv ~/.config/foo/config ~/dotfiles/foo/.config/foo/config
 
-cd ~/.dotfiles
+cd ~/dotfiles
 stow --no-folding --target=$HOME foo
 
 git add .
@@ -179,10 +179,10 @@ git push
 
 ## Day to day
 
-Configs are symlinked so any edits made in `~/.config/` (or `~/.zshrc`, `~/.claude/`, etc.) are automatically reflected in `~/.dotfiles/`. Just commit and push periodically:
+Configs are symlinked so any edits made in `~/.config/` (or `~/.zshrc`, `~/.claude/`, etc.) are automatically reflected in `~/dotfiles/`. Just commit and push periodically:
 
 ```bash
-cd ~/.dotfiles
+cd ~/dotfiles
 git add .
 git commit -m "describe what changed"
 git push
@@ -191,7 +191,7 @@ git push
 To pull updates on another machine:
 
 ```bash
-cd ~/.dotfiles
+cd ~/dotfiles
 git pull
 ```
 
@@ -202,11 +202,11 @@ git pull
 Run `bootstrap.zsh` on a fresh machine to install all CLI tools and apps:
 
 ```bash
-zsh ~/.dotfiles/bootstrap.zsh
+zsh ~/dotfiles/bootstrap.zsh
 ```
 
 Run `maintenance.zsh` periodically to keep everything up to date:
 
 ```bash
-zsh ~/.dotfiles/maintenance.zsh
+zsh ~/dotfiles/maintenance.zsh
 ```
